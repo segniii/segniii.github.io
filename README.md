@@ -18,6 +18,9 @@ metadata), put it in `images/`, and copy one of the `g-item` blocks in
 `index.html`. File names are case-sensitive: `art6.jpg` and `art6.JPG` are
 different files.
 
+The contact form is delivered by [Web3Forms](https://web3forms.com). The access key
+in `index.html` is meant to be public and doesn't reveal the address it delivers to.
+
 ## License
 
 The code is under the MIT License. The artwork, photos and writing are all

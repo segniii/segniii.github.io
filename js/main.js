@@ -51,6 +51,32 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') shiftLightbox(1);
 });
 
+// ── Contact form ──
+const contactForm = document.getElementById('contact-form');
+
+contactForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const status = document.getElementById('form-status');
+  const button = contactForm.querySelector('.form-send');
+  button.disabled = true;
+  status.textContent = 'Sending…';
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error('Not sent');
+    contactForm.reset();
+    status.textContent = 'Thank you! Your message was sent.';
+  } catch {
+    status.textContent = 'Sorry, that didn’t send. Please try again, or send a message on Instagram.';
+  } finally {
+    button.disabled = false;
+  }
+});
+
 // ── Scroll reveal ──
 const observer = new IntersectionObserver(entries => {
   entries.forEach((entry, i) => {
