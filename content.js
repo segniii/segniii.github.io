@@ -43,14 +43,15 @@ window.SITE = {
     { title: '', about: '', image: '', pdf: '', repo: '' },
   ],
 
-  /* map: a link that starts with https:// (ArcGIS Online, Felt, and so on),
+  /* A map with no link shows only its picture.
+     map: a link that starts with https:// (ArcGIS Online, Felt, and so on),
           or a web page you exported into the maps folder: 'maps/my-map.html'
      image: optional screenshot, shown while the map loads */
   maps: [
     { title: 'Pedestrian Safety Score', about: 'Search an address or click a street in Memphis to see its predicted safety score, from 0 (most dangerous) to 10 (safest), and its recorded pedestrian crashes. These are research estimates, not official ratings.',
       map: 'https://euphonious-moxie-63e26d.netlify.app', image: 'maps/pedestrian-safety-score.webp', repo: '' },
-    { title: 'Modular Home Lot Fit by Neighborhood', about: 'Which modular homes fit on 1,008 lots in Memphis? Each lot is colored by the widest home that fits. Click a lot or a neighborhood for details.',
-      map: 'https://legendary-taffy-56cc7f.netlify.app', image: 'maps/modular-home-lot-fit.webp', repo: '' },
+    { title: 'Modular Home Lot Fit by Neighborhood', about: 'Which modular homes fit on 1,008 lots in Memphis? Each lot is colored by the widest home that fits.',
+      map: '', image: 'maps/modular-home-lot-fit.webp', repo: '' },
   ],
 
   /* link: the full address, such as 'https://github.com/segniii/my-project'
