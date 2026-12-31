@@ -11,7 +11,6 @@
   const scene = document.getElementById('scene');
   const overlay = document.getElementById('overlay');
   const pen = overlay.getContext('2d');
-  const readout = document.getElementById('readout');
   const hero = document.querySelector('.hero');
   const gl = scene.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -145,7 +144,7 @@
 
   let w = 0, h = 0, dpr = 1, phone = false, view = null, cam = null;
   let city = null, drawn = 0, ready = false, running = false, last = 0, slow = 0;
-  let nodes = [], edges = [], travel = 0, statsAt = 0;
+  let nodes = [], edges = [], travel = 0;
   const mouse = { x: .62, y: .54 }, ease = { x: .62, y: .54 };
   const spot = [120, 330];
   const trail = Array.from({ length: TRAIL }, () => [0, 0, 0]);
@@ -319,24 +318,10 @@
     }
   }
 
-  // Counts the real buildings inside the scan.
-  function count() {
-    const { data, far, total } = city, found = [];
-    for (let i = far; i < total; i++) {
-      const k = i * 6, dx = data[k] / 2 - spot[0], dy = data[k + 1] / 2 - spot[1];
-      if (dx * dx + dy * dy < SCAN * SCAN) found.push(data[k + 5] / 10);
-    }
-    found.sort((a, b) => a - b);
-    readout.textContent = found.length
-      ? `${found.length.toLocaleString('en')} buildings within ${SCAN} m of your pointer. Median height ${Math.round(found[found.length >> 1])} m, tallest ${Math.round(found.at(-1))} m (estimates).`
-      : `No buildings within ${SCAN} m of your pointer.`;
-  }
-
   function frame(now) {
     const gap = now - last; last = now;
     let moving = step(Math.min(gap / 1000, .05));
     drawCity(); drawNetwork();
-    if (now - statsAt > 120 || !moving) { statsAt = now; count(); }
     // On a slow machine, draw fewer pixels, then fewer of the smallest buildings.
     slow = gap > 34 && gap < 400 ? slow + 1 : Math.max(0, slow - 1);
     if (slow > 12) {

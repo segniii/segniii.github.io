@@ -39,8 +39,7 @@ Central Addis Ababa, within about 2.3 km of the financial district, plus taller
 buildings a little further out. Outlines come from Overture Maps (release
 2026-12-16.0), simplified to boxes. Heights are 2023 estimates from Google Open
 Buildings 2.5D Temporal, with mapped heights or floor counts where they are
-greater. They are drawn 1.35 times taller than life; the figures on the page are
-not. The ground is a Sentinel-2 image from 3 December 2025.
+greater. They are drawn 1.35 times taller than life. The ground is a Sentinel-2 image from 3 December 2025.
 
 ## License
 
