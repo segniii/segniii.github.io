@@ -14,15 +14,18 @@ window.SITE = {
 
   about: {
     lead: 'I study how cities work, and who they work for.',
-    text: ['I use maps, data and statistics to understand real-world issues and help fix them.'],
+    text: [
+      'I am a data analytics and urban studies student at Rhodes College in Memphis. I use GIS and statistics to study walkability, pedestrian safety and housing.',
+      'I am drawn to walkable streets, pedestrian-focused planning and cities built at a human scale.',
+    ],
   },
 
   /* What you do, each with a few words on how. */
   skills: [
-    { name: 'GIS and mapping', how: ['Spatial analysis', 'Interactive maps', 'Satellite imagery'] },
-    { name: 'Statistics', how: ['Regression', 'Testing', 'Estimation'] },
-    { name: 'Data visualization', how: ['Posters', 'Charts', 'Maps'] },
-    { name: 'Urban research', how: ['Streets', 'Land', 'People'] },
+    { name: 'GIS and mapping', how: ['ArcGIS', 'Spatial analysis', 'Interactive maps'] },
+    { name: 'Statistics', how: ['Regression modeling', 'R', 'Python', 'Stata'] },
+    { name: 'Data visualization', how: ['Research posters', 'Best Data Visualization, ASA DataFest'] },
+    { name: 'Urban research', how: ['Surveying', 'Walkability', 'Pedestrian safety', 'Housing'] },
   ],
 
   /* Every project is its own card. To add its GitHub repo:
@@ -33,8 +36,10 @@ window.SITE = {
      No picture yet? Show the main result as bars instead:
      finding: { text: 'What you found', bars: [['Label', 10], ['Label', 48]] }   (percentages) */
   posters: [
-    { title: '', about: '', image: '', pdf: '', repo: '' },
-    { title: '', about: '', image: '', pdf: '', repo: '' },
+    { title: 'GIS Modeling of Pedestrian Safety Score: Pedestrian Crashes Prediction Using Negative Binomial Regression', about: 'Which Memphis streets are most dangerous to walk along? The riskiest tenth of street miles held 48% of the pedestrian crashes used to test the model. First place, Memphis Area Geographic Information Council (MAGIC) conference, November 2026. Faculty advisor: Dr. Shaolu Yu.',
+      image: 'posters/pedestrian-safety-score.webp', pdf: 'posters/pedestrian-safety-score.pdf', repo: '' },
+    { title: 'Unequal Steps: Race, Redlining, Income and Walkability', about: 'How redlining, income and race relate to walkability in Memphis. Made with Gisela Attah Hayford. Presented at the Mid-South GIS Conference. Faculty advisor: Dr. Shaolu Yu.',
+      image: 'posters/unequal-steps.webp', pdf: 'posters/unequal-steps.pdf', repo: '' },
     { title: '', about: '', image: '', pdf: '', repo: '' },
   ],
 
@@ -42,8 +47,10 @@ window.SITE = {
           or a web page you exported into the maps folder: 'maps/my-map.html'
      image: optional screenshot, shown while the map loads */
   maps: [
-    { title: '', about: '', map: '', image: '', repo: '' },
-    { title: '', about: '', map: '', image: '', repo: '' },
+    { title: 'Pedestrian Safety Score', about: 'Search an address or click a street in Memphis to see its predicted safety score, from 0 (most dangerous) to 10 (safest), and its recorded pedestrian crashes. These are research estimates, not official ratings.',
+      map: 'https://euphonious-moxie-63e26d.netlify.app', image: 'maps/pedestrian-safety-score.webp', repo: '' },
+    { title: 'Modular Home Lot Fit by Neighborhood', about: 'Which modular homes fit on 1,008 lots in Memphis? Each lot is colored by the widest home that fits. Click a lot or a neighborhood for details.',
+      map: 'https://legendary-taffy-56cc7f.netlify.app', image: 'maps/modular-home-lot-fit.webp', repo: '' },
   ],
 
   /* link: the full address, such as 'https://github.com/segniii/my-project'
@@ -55,17 +62,17 @@ window.SITE = {
 
   /* prize: what you won, title: who gave it or where, about: what it was for */
   awards: [
-    { prize: '', title: '', about: '' },
-    { prize: '', title: '', about: '' },
+    { prize: 'First place', title: 'MAGIC Conference, November 2026', about: 'Memphis Area Geographic Information Council, for the research poster “GIS Modeling of Pedestrian Safety Score.”' },
+    { prize: 'Best Data Visualization', title: 'ASA DataFest', about: 'A nationwide undergraduate data analytics competition, for analyzing a complex real-world dataset and presenting the findings visually.' },
   ],
 
   /* Your resume, as a PDF in the resume folder. Anyone can open it, so check
      that you are happy with the phone number and emails on it. */
-  resume: '',
+  resume: 'resume/segni-eba-deressa-resume.pdf',
 
   /* Your LinkedIn address, shown in the contact section:
      'https://www.linkedin.com/in/your-name' */
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/segni-eba-deressa-a0927124b',
 
   /* Change false to true to show the Art button and the gallery. */
   artOpen: false,

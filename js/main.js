@@ -138,7 +138,7 @@
       form.reset();
       status.textContent = 'Thank you! Your message was sent.';
     } catch {
-      status.textContent = 'Sorry, that didn’t send. Please try again, or send a message on Instagram.';
+      status.textContent = 'Sorry, that didn’t send. Please try again, or message me on LinkedIn.';
     } finally {
       button.disabled = false;
     }
