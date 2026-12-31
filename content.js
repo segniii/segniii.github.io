@@ -40,7 +40,7 @@ window.SITE = {
 
   /* map: a link that starts with https:// (ArcGIS Online, Felt, and so on),
           or a web page you exported into the maps folder: 'maps/my-map.html'
-     image: optional screenshot, shown until someone opens the map */
+     image: optional screenshot, shown while the map loads */
   maps: [
     { title: '', about: '', map: '', image: '', repo: '' },
     { title: '', about: '', map: '', image: '', repo: '' },
@@ -52,6 +52,16 @@ window.SITE = {
     { name: 'Buna Code', about: 'A free, open-source app for learning to code, made for Ethiopian learners. Short lessons in Python, R, SQL and more run in the browser, in English and Amharic.', link: 'https://github.com/segniii/buna-code', app: 'https://ebascanvas.com/buna-code/' },
     { name: '', about: '', link: '' },
   ],
+
+  /* prize: what you won, title: who gave it or where, about: what it was for */
+  awards: [
+    { prize: '', title: '', about: '' },
+    { prize: '', title: '', about: '' },
+  ],
+
+  /* Your resume, as a PDF in the resume folder. Anyone can open it, so check
+     that you are happy with the phone number and emails on it. */
+  resume: '',
 
   /* Your LinkedIn address, shown in the contact section:
      'https://www.linkedin.com/in/your-name' */

@@ -1,6 +1,6 @@
 // Builds the sections from content.js. An item with nothing filled in is shown as a placeholder.
 {
-  const { about, skills, posters, maps, repos, linkedin, art, artOpen } = window.SITE;
+  const { about, skills, posters, maps, repos, awards, resume, linkedin, art, artOpen } = window.SITE;
   const $ = id => document.getElementById(id);
 
   // Text always goes in as text, never as HTML.
@@ -60,19 +60,33 @@
       [p.pdf && link(p.pdf, 'Open the PDF'), github(p.repo)]);
   }));
 
-  // ── Maps ── (a map loads only when someone opens it, so scrolling past stays smooth)
+  // ── Maps ── (each runs live inside its card, and loads when the card comes into view)
+  // A map catches the scroll wheel and swipes, so it only takes them after a click on it, until the
+  // pointer leaves. Otherwise nobody could scroll past.
+  // It also waits until the card has turned to its front: a map that starts while hidden measures itself wrong.
+  const seen = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+    clearInterval(target.wait);
+    if (!isIntersecting) return;
+    target.wait = setInterval(() => {
+      if (target.closest('.turned')) return;
+      clearInterval(target.wait);
+      seen.unobserve(target);
+      target.start();
+    }, 120);
+  }), { threshold: .15 });
   $('map-list').append(...maps.map(m => {
     const stage = el('div', { className: 'stage' }, m.image && el('img', { src: m.image, alt: '', loading: 'lazy' }));
     if (!m.image) stage.classList.add('empty');
     if (m.map) {
-      const open = el('button', { type: 'button', textContent: 'Open the map' });
-      open.addEventListener('click', () => {
-        const frame = el('iframe', { src: m.map, title: m.title || 'Interactive map', allowFullscreen: true });
-        stage.classList.remove('empty');
-        stage.replaceChildren(frame);
-        frame.focus();
-      });
-      stage.append(open);
+      const frame = el('iframe', { title: m.title || 'Interactive map', allowFullscreen: true });
+      const button = el('button', { type: 'button', textContent: 'Explore the map' });
+      stage.start = () => { frame.src = m.map; stage.prepend(frame); };
+      frame.addEventListener('load', () => stage.classList.add('ready'));
+      stage.addEventListener('click', () => { stage.classList.add('using'); frame.focus({ preventScroll: true }); });
+      stage.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') stage.classList.remove('using'); });
+      document.addEventListener('pointerdown', e => { if (!stage.contains(e.target)) stage.classList.remove('using'); });
+      stage.append(button);
+      seen.observe(stage);
     }
     return card('Map', stage, m.title || 'Map title', m.about || (m.title ? '' : 'This map is on its way.'),
       [m.map && link(m.map, 'Full screen'), github(m.repo)]);
@@ -81,6 +95,10 @@
   // ── Repos ──
   $('repo-list').append(...repos.map(r => card('Repo', null, r.name || 'Repo name', r.about || (r.link ? '' : 'What it does, in one line.'),
     [r.app && link(r.app, 'Open the app'), r.link ? link(r.link, 'View on GitHub') : el('span', { className: 'soon', textContent: 'Coming soon' })])));
+
+  // ── Awards ──
+  $('award-list').append(...awards.map(a => card('Award', el('p', { className: 'prize', textContent: a.prize || 'Award' }),
+    a.title || 'Award name', a.about || (a.title ? '' : 'What it was for, in one line.'), [])));
 
   // ── Art ── (switched on with artOpen in content.js)
   if (artOpen) {
@@ -91,7 +109,11 @@
     $('art-button').addEventListener('click', () => (window.glide ? window.glide.scrollTo('#art', { offset: -88 }) : $('art').scrollIntoView()));
   }
 
-  // ── LinkedIn ──
+  // ── Resume and LinkedIn ──
+  if (resume) {
+    $('about-text').append(el('p', { className: 'resume' }, link(resume, 'View my resume')));
+    $('links').prepend(el('li', {}, link(resume, 'Resume')));
+  }
   $('links').prepend(el('li', {}, linkedin
     ? el('a', { href: linkedin, textContent: 'LinkedIn', ...newTab })
     : el('span', { className: 'soon', textContent: 'LinkedIn (coming soon)' })));

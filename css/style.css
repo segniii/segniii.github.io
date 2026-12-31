@@ -56,9 +56,10 @@ section { padding: clamp(32px, 5.5vw, 88px) clamp(18px, 5vw, 80px); border-radiu
 .head p { max-width: 26em; color: var(--soft); font-size: clamp(17px, 1.4vw, 20px); }
 
 /* Project sections: a title, then separate cards over the city */
-.posters, .maps, .repos { padding: 0; background: none; }
-.posters .head, .maps .head, .repos .head { margin-bottom: 20px; padding: clamp(26px, 3.6vw, 56px) clamp(18px, 5vw, 80px); border-radius: clamp(20px, 2.6vw, 36px); background: var(--panel); }
-.poster-grid, .map-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.posters, .maps, .repos, .awards { padding: 0; background: none; }
+.posters .head, .maps .head, .repos .head, .awards .head { margin-bottom: 20px; padding: clamp(26px, 3.6vw, 56px) clamp(18px, 5vw, 80px); border-radius: clamp(20px, 2.6vw, 36px); background: var(--panel); }
+.poster-grid, .award-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.map-grid { display: grid; gap: 28px; }
 .repo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .card { display: grid; }
 .flip { position: relative; display: grid; transform-style: preserve-3d; }
@@ -78,7 +79,7 @@ section { padding: clamp(32px, 5.5vw, 88px) clamp(18px, 5vw, 80px); border-radiu
 @media (min-width: 761px) {
   .poster-grid .card:first-child { grid-column: 1 / -1; }
   .poster-grid .card:first-child .front { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; }
-  .poster-grid .card:first-child h3 { font-size: clamp(28px, 3.2vw, 48px); line-height: 1.08; letter-spacing: -.03em; }
+  .poster-grid .card:first-child h3 { font-size: clamp(24px, 2.6vw, 40px); line-height: 1.12; letter-spacing: -.03em; }
   .poster-grid .card:first-child .words { padding: clamp(14px, 2vw, 32px); }
 }
 .repo-card .front { min-height: 300px; background: var(--night); color: var(--paper); }
@@ -121,15 +122,27 @@ button.poster:hover img, .stage:hover > img { transform: scale(1.03); }
 .finding .main i { background: #a78bff; }
 
 /* Maps */
-.stage { position: relative; aspect-ratio: 4 / 3; border-radius: var(--round); background: var(--well); overflow: hidden; }
+.stage { position: relative; aspect-ratio: 16 / 9; max-height: 78vh; min-height: 340px; width: 100%; border-radius: var(--round); background: var(--well); overflow: hidden; }
 .stage img, .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
-.stage iframe { background: #fff; }
+.stage iframe { z-index: 1; opacity: 0; pointer-events: none; background: #3f3f41; transition: opacity .5s; }
+.stage.ready iframe { opacity: 1; }
+.stage.using iframe { pointer-events: auto; }
+.stage.using button { opacity: 0; pointer-events: none; }
 .stage.empty { background: url('../images/satellite.webp') 82% 88% / 240%; }
 .card:nth-child(even) .stage.empty { background-position: 84% 12%; }
 .stage.empty::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(to right, rgb(255 255 255 / .4) 0 1px, transparent 1px 12.5%), repeating-linear-gradient(to bottom, rgb(255 255 255 / .4) 0 1px, transparent 1px 16.667%), rgb(17 17 17 / .22); }
-.stage button { position: absolute; left: 20px; bottom: 20px; }
+.stage button { position: absolute; z-index: 2; left: 50%; bottom: 24px; transform: translateX(-50%); white-space: nowrap; transition: opacity .2s; }
 .stage button, form button { min-height: 48px; padding: 4px 26px; border: 0; border-radius: 12px; background: var(--night); color: var(--paper); }
 .stage button:hover { background: var(--signal); }
+
+/* Awards */
+.award-card .front { padding: 26px; }
+.award-card .prize { font-weight: 700; font-size: clamp(40px, 5.2vw, 84px); line-height: .98; letter-spacing: -.045em; text-wrap: balance; }
+.award-card .words { justify-content: flex-end; padding: clamp(36px, 5vw, 80px) 0 0; }
+.award-card .buttons { display: none; }
+.award-card h3 { font-size: clamp(20px, 1.8vw, 26px); }
+.resume a { display: inline-block; margin-top: 8px; padding: 11px 20px; border-radius: 12px; background: var(--night); color: var(--paper); font-weight: 600; text-decoration: none; }
+.resume a:hover { background: var(--signal); }
 
 /* Art button */
 .art-door { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
@@ -167,9 +180,12 @@ footer :focus-visible { outline-color: #c4b0ff; }
 #viewer button { justify-self: end; min-height: 44px; padding: 4px 20px; border: 0; border-radius: 12px; background: var(--paper); color: var(--night); }
 
 @media (max-width: 760px) {
-  nav .name { display: none; }
+  nav .name, nav .wide { display: none; }
+  .stage { aspect-ratio: 4 / 5; }
+  /* Drawn larger, then scaled down, so a map's own legend leaves room for the map */
+  .stage iframe { width: 166.7%; height: 166.7%; transform: scale(.6); transform-origin: 0 0; }
   nav { padding-left: 18px; }
-  .bio, .poster-grid, .map-grid, .repo-grid, .contact, footer { grid-template-columns: minmax(0, 1fr); }
+  .bio, .poster-grid, .award-grid, .repo-grid, .contact, footer { grid-template-columns: minmax(0, 1fr); }
   .repo-card .front { min-height: 230px; }
   .poster.finding { min-height: 0; }
 }
