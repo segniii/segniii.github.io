@@ -32,7 +32,7 @@
     precision highp float;
     uniform vec3 eye;
     uniform vec3 scan[${TRAIL + 1}];   // x, y, strength
-    const vec3 HAZE = vec3(.075, .27, .29);
+    const vec3 HAZE = vec3(.035);
     float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     // How strongly a point on the ground is being scanned. The rim breaks into cells.
     float scanned(vec2 p) {
@@ -74,7 +74,7 @@
       vec2 rim = min(face, span - face) / px;
       float line = 1. - smoothstep(.6, 1.7, min(rim.x, rim.y));
       float big = smoothstep(6., 26., tall);
-      vec3 base = mix(vec3(.022, .06, .07), vec3(.085, .2, .22), light);
+      vec3 base = mix(vec3(.02), vec3(.1), light);
 
       // Windows: 3.5 m floors and 4 m bays, blurred to an average when too small to draw.
       vec2 grid = face / vec2(4., 3.5), id = floor(grid), f = fract(grid);
@@ -84,13 +84,13 @@
       float lit = step(.72, chance) * pane;
       float blur = smoothstep(.35, 1.1, max(px.x / 4., px.y / 3.5));
       lit = mix(lit, .085, blur) * wall * (.25 + .75 * big);
-      vec3 lamp = mix(vec3(.62, .93, .96), vec3(1., .82, .55), step(.9, chance));
+      vec3 lamp = mix(vec3(.95), vec3(1., .82, .55), step(.9, chance));
 
-      vec3 night = base + lamp * lit * 1.1 + vec3(.3, .62, .66) * line * (.08 + .3 * big);
+      vec3 night = base + lamp * lit * 1.1 + vec3(.62) * line * (.16 + .42 * big);
 
-      // Scanned buildings are shaded by height: blue, then green, then white.
+      // Scanned buildings are shaded by height: grey, then lime, then white.
       float t = clamp(tall / 80., 0., 1.);
-      vec3 ramp = mix(vec3(.1, .5, .62), vec3(.83, 1., .23), smoothstep(.06, .5, t));
+      vec3 ramp = mix(vec3(.42), vec3(.83, 1., .23), smoothstep(.06, .5, t));
       ramp = mix(ramp, vec3(1.), smoothstep(.6, 1., t));
       vec3 read = ramp * (.13 + .3 * light) + ramp * line * .8 + ramp * lit * .5;
 
@@ -105,9 +105,9 @@
     void main() {
       vec3 s = texture(land, vec2((world.x + 6830.) / 16000., (5700. - world.y) / 12000.)).rgb;
       float grey = dot(s, vec3(.3, .6, .1));
-      vec3 night = vec3(.05, .15, .17) * (.2 + grey * 2.2);
+      vec3 night = vec3(.12) * grey * 1.15;
       vec2 g = abs(fract(world.xy / 250. + .5) - .5) * 250. / fwidth(world.xy);
-      night += vec3(.1, .3, .33) * (1. - smoothstep(0., 1.4, min(g.x, g.y))) * .45;
+      night += vec3(.2) * (1. - smoothstep(0., 1.4, min(g.x, g.y))) * .45;
       vec3 c = mix(night, s * 1.15, scanned(world.xy));
       float d = abs(distance(world.xy, scan[0].xy) - ${SCAN * 1.12});
       c += vec3(.83, 1., .23) * (1. - smoothstep(0., 1., d / (fwidth(d) * 1.4 + 1.5))) * scan[0].z;
@@ -119,7 +119,7 @@
     precision highp float; in vec2 q; uniform float horizon; out vec4 colour;
     void main() {
       float up = max(q.y - horizon, 0.);
-      vec3 c = mix(vec3(.075, .27, .29), vec3(.012, .035, .042), 1. - exp(-up * 3.2));
+      vec3 c = mix(vec3(.035), vec3(0.), 1. - exp(-up * 5.));
       colour = vec4(c, 1.);
     }`;
 
@@ -289,13 +289,13 @@
     pen.lineCap = 'round';
     for (const n of nodes) {
       const g = pen.createLinearGradient(0, n.s[1], 0, n.foot[1]);
-      g.addColorStop(0, `rgba(155,231,234,${.5 + n.glow * .4})`); g.addColorStop(1, 'rgba(155,231,234,0)');
+      g.addColorStop(0, `rgba(255,255,255,${.5 + n.glow * .4})`); g.addColorStop(1, 'rgba(255,255,255,0)');
       pen.strokeStyle = g; pen.lineWidth = 1;
       pen.beginPath(); pen.moveTo(...n.s); pen.lineTo(...n.foot); pen.stroke();
     }
     edges.forEach(([a, b], i) => {
       const lit = Math.min(a.glow, b.glow) > .3 ? Math.max(a.glow, b.glow) : 0;
-      pen.strokeStyle = lit ? `rgba(212,255,58,${.3 + lit * .6})` : 'rgba(155,231,234,.4)';
+      pen.strokeStyle = lit ? `rgba(212,255,58,${.3 + lit * .6})` : 'rgba(255,255,255,.4)';
       pen.lineWidth = 1 + lit * .8;
       pen.beginPath(); pen.moveTo(...a.s); pen.lineTo(...b.s); pen.stroke();
       // A signal runs along each link as far as the pointer has travelled.
@@ -307,13 +307,13 @@
     pen.font = `600 ${size}px 'IBM Plex Sans', Arial, sans-serif`; pen.textBaseline = 'middle';
     for (const n of nodes) {
       const r = 4 + n.glow * 3, [x, y] = n.s;
-      pen.fillStyle = n.glow > .3 ? '#d4ff3a' : '#e9f6f5';
+      pen.fillStyle = n.glow > .3 ? '#d4ff3a' : '#ffffff';
       pen.save(); pen.translate(x, y); pen.rotate(Math.PI / 4); pen.fillRect(-r, -r, r * 2, r * 2); pen.restore();
       if (!named) continue;   // below the front page the words would sit behind the text
       const tw = pen.measureText(n.word).width, left = x + r + 26 + tw > w ? x - r - 14 - tw : x + r + 14;
-      pen.fillStyle = `rgba(4,12,14,${.66 + n.glow * .24})`;
+      pen.fillStyle = `rgba(0,0,0,${.66 + n.glow * .24})`;
       pen.fillRect(left - 7, y - size * .85, tw + 14, size * 1.7);
-      pen.fillStyle = '#e9f6f5'; pen.fillText(n.word, left, y + 1);
+      pen.fillStyle = '#ffffff'; pen.fillText(n.word, left, y + 1);
     }
   }
 

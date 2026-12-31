@@ -34,6 +34,10 @@ window.SITE = {
     { name: '', about: '', link: '' },
   ],
 
+  /* Your LinkedIn address, shown in the contact section:
+     'https://www.linkedin.com/in/your-name' */
+  linkedin: '',
+
   /* Change false to true to switch on the Art button and the gallery. */
   artOpen: false,
 

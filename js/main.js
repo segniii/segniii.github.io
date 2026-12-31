@@ -1,6 +1,6 @@
 // Builds the sections from content.js. An item with nothing filled in is shown as a placeholder.
 {
-  const { posters, maps, repos, art, artOpen } = window.SITE;
+  const { posters, maps, repos, linkedin, art, artOpen } = window.SITE;
   const $ = id => document.getElementById(id);
 
   // Text always goes in as text, never as HTML.
@@ -68,6 +68,11 @@
     $('art-button').disabled = false;
     $('art-button').addEventListener('click', () => $('art').scrollIntoView());
   }
+
+  // ── LinkedIn ──
+  $('links').prepend(el('li', {}, linkedin
+    ? el('a', { href: linkedin, textContent: 'LinkedIn', ...newTab })
+    : el('span', { className: 'soon', textContent: 'LinkedIn (coming soon)' })));
 
   // ── Contact form ──
   const form = $('contact-form');
