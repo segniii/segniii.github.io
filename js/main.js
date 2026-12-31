@@ -1,91 +1,95 @@
-// ── Lightbox ──
-const items = [...document.querySelectorAll('.g-item')];
-let currentIndex = 0;
+// Builds the sections from content.js. An item with nothing filled in is shown as a placeholder.
+{
+  const { posters, maps, repos, art, artOpen } = window.SITE;
+  const $ = id => document.getElementById(id);
 
-const lightboxImg = document.getElementById('lightbox-img');
-
-function showCurrent() {
-  const { src, alt } = items[currentIndex].querySelector('img');
-  lightboxImg.src = src;
-  lightboxImg.alt = alt;
-}
-
-function openLightbox(index) {
-  currentIndex = index;
-  showCurrent();
-  document.getElementById('lightbox').classList.add('open');
-  document.querySelector('.lb-close').focus();
-  document.body.style.overflow = 'hidden';
-}
-
-function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('open');
-  document.body.style.overflow = '';
-  items[currentIndex].focus({ preventScroll: true });
-}
-
-function shiftLightbox(dir) {
-  currentIndex = (currentIndex + dir + items.length) % items.length;
-  lightboxImg.style.opacity = 0;
-  setTimeout(() => {
-    showCurrent();
-    lightboxImg.style.opacity = 1;
-  }, 150);
-}
-
-items.forEach((item, i) => item.addEventListener('click', () => openLightbox(i)));
-document.querySelector('.lb-close').addEventListener('click', closeLightbox);
-document.querySelector('.lb-prev').addEventListener('click', () => shiftLightbox(-1));
-document.querySelector('.lb-next').addEventListener('click', () => shiftLightbox(1));
-
-// Close on backdrop click
-document.getElementById('lightbox').addEventListener('click', function(e) {
-  if (e.target === this) closeLightbox();
-});
-
-// Keyboard navigation
-document.addEventListener('keydown', e => {
-  if (!document.getElementById('lightbox').classList.contains('open')) return;
-  if (e.key === 'Escape') closeLightbox();
-  if (e.key === 'ArrowLeft')  shiftLightbox(-1);
-  if (e.key === 'ArrowRight') shiftLightbox(1);
-});
-
-// ── Contact form ──
-const contactForm = document.getElementById('contact-form');
-
-contactForm.addEventListener('submit', async e => {
-  e.preventDefault();
-  const status = document.getElementById('form-status');
-  const button = contactForm.querySelector('.form-send');
-  button.disabled = true;
-  status.textContent = 'Sending…';
-  try {
-    const response = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error('Not sent');
-    contactForm.reset();
-    status.textContent = 'Thank you! Your message was sent.';
-  } catch {
-    status.textContent = 'Sorry, that didn’t send. Please try again, or send a message on Instagram.';
-  } finally {
-    button.disabled = false;
+  // Text always goes in as text, never as HTML.
+  function el(tag, props = {}, ...kids) {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...kids.filter(Boolean));
+    return node;
   }
-});
+  const newTab = { target: '_blank', rel: 'noopener noreferrer' };
+  const words = (title, about, extra) =>
+    el('div', { className: 'words' }, el('h3', { textContent: title }), about && el('p', { textContent: about }), extra);
 
-// ── Scroll reveal ──
-const observer = new IntersectionObserver(entries => {
-  entries.forEach((entry, i) => {
-    if (entry.isIntersecting) {
-      entry.target.style.transitionDelay = (i * 0.1) + 's';
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
+  // ── Picture viewer ──
+  const viewer = $('viewer');
+  function show(src, alt) { $('viewer-img').src = src; $('viewer-img').alt = alt; viewer.showModal(); }
+  $('viewer-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  function picture(className, src, alt) {
+    const b = el('button', { type: 'button', className }, el('img', { src, alt, loading: 'lazy' }));
+    b.addEventListener('click', () => show(src, alt));
+    return b;
+  }
+
+  // ── Posters ──
+  $('poster-list').append(...posters.map(p => {
+    const pdf = p.pdf && el('a', { href: p.pdf, textContent: 'Open the PDF', ...newTab });
+    if (!p.image) {
+      const blank = el('div', { className: 'poster empty' }, ...Array.from({ length: 6 }, () => el('i')));
+      return el('article', {}, blank, words(p.title || 'Poster title', p.about || 'This poster is on its way.', pdf));
+    }
+    return el('article', {}, picture('poster', p.image, p.title || 'Poster'), words(p.title, p.about, pdf));
+  }));
+
+  // ── Maps ── (a map loads only when someone opens it, so scrolling past stays smooth)
+  $('map-list').append(...maps.map(m => {
+    const stage = el('div', { className: 'stage' }, m.image && el('img', { src: m.image, alt: '', loading: 'lazy' }));
+    if (!m.image) stage.classList.add('empty');
+    if (!m.map) return el('article', {}, stage, words(m.title || 'Map title', m.about || 'This map is on its way.'));
+    const open = el('button', { type: 'button', textContent: 'Open the map' });
+    open.addEventListener('click', () => {
+      const frame = el('iframe', { src: m.map, title: m.title || 'Interactive map', allowFullscreen: true });
+      stage.classList.remove('empty');
+      stage.replaceChildren(frame);
+      frame.focus();
+    });
+    stage.append(open);
+    return el('article', {}, stage, words(m.title, m.about, el('a', { href: m.map, textContent: 'Full screen', ...newTab })));
+  }));
+
+  // ── Repos ──
+  $('repo-list').append(...repos.map(r => {
+    const row = r.link ? el('a', { href: r.link, ...newTab }) : el('div', { className: 'empty' });
+    row.append(
+      el('h3', { textContent: r.name || 'Repo name' }),
+      el('p', { textContent: r.about || (r.link ? '' : 'What it does, in one line.') }),
+      el('span', { className: 'go', textContent: r.link ? 'View on GitHub' : 'Coming soon' }));
+    return el('li', {}, row);
+  }));
+
+  // ── Art ── (switched on with artOpen in content.js)
+  if (artOpen) {
+    $('art-list').append(...art.map(a => picture('', a.image, a.title)));
+    $('art').hidden = false;
+    $('art-note').textContent = 'Paintings and drawings.';
+    $('art-button').disabled = false;
+    $('art-button').addEventListener('click', () => $('art').scrollIntoView());
+  }
+
+  // ── Contact form ──
+  const form = $('contact-form');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const status = $('form-status'), button = form.querySelector('button');
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error('Not sent');
+      form.reset();
+      status.textContent = 'Thank you! Your message was sent.';
+    } catch {
+      status.textContent = 'Sorry, that didn’t send. Please try again, or send a message on Instagram.';
+    } finally {
+      button.disabled = false;
     }
   });
-}, { threshold: 0.12 });
-
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
