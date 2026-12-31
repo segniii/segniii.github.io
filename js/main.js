@@ -10,8 +10,6 @@
     return node;
   }
   const newTab = { target: '_blank', rel: 'noopener noreferrer' };
-  const words = (title, about, extra) =>
-    el('div', { className: 'words' }, el('h3', { textContent: title }), about && el('p', { textContent: about }), extra);
 
   // ── Picture viewer ──
   const viewer = $('viewer');
@@ -31,6 +29,21 @@
     el('h3', { textContent: s.name }),
     el('ul', {}, ...s.how.map(h => el('li', { textContent: h }))))));
 
+  // ── Project cards ── (two sides: js/scroll.js spins the front into view)
+  function card(kind, media, title, about, buttons) {
+    const front = el('div', { className: 'front' }, media,
+      el('div', { className: 'words' }, el('h3', { textContent: title }), about && el('p', { textContent: about }),
+        el('div', { className: 'buttons' }, ...buttons.filter(Boolean))));
+    const back = el('div', { className: 'back' }, el('span', { textContent: kind }));
+    back.setAttribute('aria-hidden', 'true');
+    return el('article', { className: 'card ' + kind.toLowerCase() + '-card' }, el('div', { className: 'flip' }, front, back));
+  }
+  const link = (href, text) => el('a', { href, textContent: text, ...newTab });
+  function github(repo) {
+    if (repo === false) return null;
+    return repo ? link(repo, 'GitHub repo') : el('span', { className: 'soon', textContent: 'GitHub repo (coming soon)' });
+  }
+
   // ── Posters ──
   function result({ text, bars }) {
     return el('div', { className: 'poster finding' }, el('p', { textContent: text }),
@@ -40,39 +53,34 @@
       })));
   }
   $('poster-list').append(...posters.map(p => {
-    const pdf = p.pdf && el('a', { href: p.pdf, textContent: 'Open the PDF', ...newTab });
-    if (!p.image) {
-      const blank = p.finding ? result(p.finding) : el('div', { className: 'poster empty' }, ...Array.from({ length: 6 }, () => el('i')));
-      return el('article', {}, blank, words(p.title || 'Poster title', p.about || 'This poster is on its way.', pdf));
-    }
-    return el('article', {}, picture('poster', p.image, p.title || 'Poster'), words(p.title, p.about, pdf));
+    const media = p.image ? picture('poster', p.image, p.title || 'Poster')
+      : p.finding ? result(p.finding)
+      : el('div', { className: 'poster empty' }, ...Array.from({ length: 6 }, () => el('i')));
+    return card('Poster', media, p.title || 'Poster title', p.about || (p.title ? '' : 'This poster is on its way.'),
+      [p.pdf && link(p.pdf, 'Open the PDF'), github(p.repo)]);
   }));
 
   // ── Maps ── (a map loads only when someone opens it, so scrolling past stays smooth)
   $('map-list').append(...maps.map(m => {
     const stage = el('div', { className: 'stage' }, m.image && el('img', { src: m.image, alt: '', loading: 'lazy' }));
     if (!m.image) stage.classList.add('empty');
-    if (!m.map) return el('article', {}, stage, words(m.title || 'Map title', m.about || 'This map is on its way.'));
-    const open = el('button', { type: 'button', textContent: 'Open the map' });
-    open.addEventListener('click', () => {
-      const frame = el('iframe', { src: m.map, title: m.title || 'Interactive map', allowFullscreen: true });
-      stage.classList.remove('empty');
-      stage.replaceChildren(frame);
-      frame.focus();
-    });
-    stage.append(open);
-    return el('article', {}, stage, words(m.title, m.about, el('a', { href: m.map, textContent: 'Full screen', ...newTab })));
+    if (m.map) {
+      const open = el('button', { type: 'button', textContent: 'Open the map' });
+      open.addEventListener('click', () => {
+        const frame = el('iframe', { src: m.map, title: m.title || 'Interactive map', allowFullscreen: true });
+        stage.classList.remove('empty');
+        stage.replaceChildren(frame);
+        frame.focus();
+      });
+      stage.append(open);
+    }
+    return card('Map', stage, m.title || 'Map title', m.about || (m.title ? '' : 'This map is on its way.'),
+      [m.map && link(m.map, 'Full screen'), github(m.repo)]);
   }));
 
   // ── Repos ──
-  $('repo-list').append(...repos.map(r => {
-    const row = r.link ? el('a', { href: r.link, ...newTab }) : el('div', { className: 'empty' });
-    row.append(
-      el('h3', { textContent: r.name || 'Repo name' }),
-      el('p', { textContent: r.about || (r.link ? '' : 'What it does, in one line.') }),
-      el('span', { className: 'go', textContent: r.link ? 'View on GitHub' : 'Coming soon' }));
-    return el('li', {}, row);
-  }));
+  $('repo-list').append(...repos.map(r => card('Repo', null, r.name || 'Repo name', r.about || (r.link ? '' : 'What it does, in one line.'),
+    [r.link ? link(r.link, 'View on GitHub') : el('span', { className: 'soon', textContent: 'Coming soon' })])));
 
   // ── Art ── (switched on with artOpen in content.js)
   if (artOpen) {
@@ -80,7 +88,7 @@
     $('art').hidden = false;
     $('art-note').textContent = 'Paintings and drawings.';
     $('art-button').disabled = false;
-    $('art-button').addEventListener('click', () => $('art').scrollIntoView());
+    $('art-button').addEventListener('click', () => (window.glide ? window.glide.scrollTo('#art', { offset: -88 }) : $('art').scrollIntoView()));
   }
 
   // ── LinkedIn ──

@@ -17,7 +17,7 @@ all rights reserved.
 
 ## Code: MIT License
 
-This covers only `css/style.css`, `js/city.js`, `js/main.js` and the HTML markup of
+This covers only `css/style.css`, `js/city.js`, `js/scroll.js`, `js/main.js` and the HTML markup of
 `index.html` (not the words in it).
 
 Copyright (c) 2026 Segni Eba
@@ -39,6 +39,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+`js/lenis/` is [Lenis](https://github.com/darkroomengineering/lenis) by
+darkroom.engineering, under its own MIT License in that folder.
 
 ## Fonts: SIL Open Font License 1.1
 

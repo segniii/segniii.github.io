@@ -25,6 +25,7 @@ File names are case-sensitive: `poster.jpg` and `poster.JPG` are different files
 | `css/style.css` | How it looks |
 | `js/city.js` | The 3D city behind the page, which follows the pointer |
 | `data/city.bin` | Building positions and heights for the 3D city |
+| `js/scroll.js`, `js/lenis/` | Smooth scrolling and the spinning project cards |
 | `js/main.js` | Builds the sections from `content.js`, and sends the contact form |
 | `images/` | Satellite picture, still picture for browsers without 3D, and artwork |
 | `fonts/` | The font, with its license |

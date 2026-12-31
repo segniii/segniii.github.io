@@ -24,22 +24,26 @@ window.SITE = {
     { name: 'Urban research', how: ['Streets', 'Land', 'People'] },
   ],
 
+  /* Every project is its own card, and each card has a place for its GitHub repo.
+     repo: 'https://github.com/segniii/my-project'   or  repo: false  to show no repo,
+     for a project whose code should stay private. */
+
   /* Put the picture (and a PDF, if you like) in the posters folder.
      image: 'posters/my-poster.jpg'   pdf: 'posters/my-poster.pdf'
      No picture yet? Show the main result as bars instead:
      finding: { text: 'What you found', bars: [['Label', 10], ['Label', 48]] }   (percentages) */
   posters: [
-    { title: '', about: '', image: '', pdf: '' },
-    { title: '', about: '', image: '', pdf: '' },
-    { title: '', about: '', image: '', pdf: '' },
+    { title: '', about: '', image: '', pdf: '', repo: '' },
+    { title: '', about: '', image: '', pdf: '', repo: '' },
+    { title: '', about: '', image: '', pdf: '', repo: '' },
   ],
 
   /* map: a link that starts with https:// (ArcGIS Online, Felt, and so on),
           or a web page you exported into the maps folder: 'maps/my-map.html'
      image: optional screenshot, shown until someone opens the map */
   maps: [
-    { title: '', about: '', map: '', image: '' },
-    { title: '', about: '', map: '', image: '' },
+    { title: '', about: '', map: '', image: '', repo: '' },
+    { title: '', about: '', map: '', image: '', repo: '' },
   ],
 
   /* link: the full address, such as 'https://github.com/segniii/my-project' */
