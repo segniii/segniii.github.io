@@ -9,8 +9,7 @@ A plain HTML site hosted on GitHub Pages. Every change to `main` goes live.
 
 Edit **`content.js`**. It holds the about text, skills, posters, maps, repos,
 LinkedIn address and art, with
-instructions beside each. A placeholder turns into the real thing once you fill
-it in. To switch on the Art button, change `artOpen: false` to `artOpen: true`.
+instructions beside each. Anything left blank stays off the site. To show the art, change `artOpen: false` to `artOpen: true`.
 
 **This repository is public.** Anyone can open every file in it, including the
 data inside an exported map. Keep sensitive code and data out.

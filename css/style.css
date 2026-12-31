@@ -51,6 +51,7 @@ h1 { font-size: clamp(58px, 11vw, 200px); line-height: .92; letter-spacing: -.05
 
 /* Panels, with the city showing between them */
 main { display: grid; gap: clamp(110px, 24vh, 260px); padding: clamp(60px, 10vh, 120px) max(2vw, 10px); max-width: 1560px; margin: auto; }
+[hidden] { display: none !important; }
 section { padding: clamp(32px, 5.5vw, 88px) clamp(18px, 5vw, 80px); border-radius: clamp(20px, 2.6vw, 36px); background: var(--panel); }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 40px; margin-bottom: clamp(32px, 5vw, 72px); }
 .head p { max-width: 26em; color: var(--soft); font-size: clamp(17px, 1.4vw, 20px); }
@@ -71,23 +72,22 @@ section { padding: clamp(32px, 5.5vw, 88px) clamp(18px, 5vw, 80px); border-radiu
 .words { flex: 1; display: flex; flex-direction: column; padding: 22px 12px 12px; }
 .words p { margin-top: 8px; color: var(--soft); max-width: 40em; }
 .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 22px; }
-.buttons a, .buttons .soon { padding: 10px 18px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+.buttons a { padding: 10px 18px; border-radius: 12px; font-weight: 600; text-decoration: none; }
 .buttons a { background: var(--night); color: var(--paper); }
 .buttons a:hover { background: var(--signal); }
-.buttons .soon { border: 1px dashed #8a8580; color: var(--soft); font-weight: 400; }
-/* The first poster is the lead project: full width, picture beside the words */
+/* The first poster is full width, picture beside the words. So is a last one that would sit alone in its row. */
 @media (min-width: 761px) {
-  .poster-grid .card:first-child { grid-column: 1 / -1; }
-  .poster-grid .card:first-child .front { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; }
-  .poster-grid .card:first-child h3 { font-size: clamp(24px, 2.6vw, 40px); line-height: 1.12; letter-spacing: -.03em; }
-  .poster-grid .card:first-child .words { padding: clamp(14px, 2vw, 32px); }
+  .poster-grid .card:is(:first-child, :last-child:nth-child(even)) { grid-column: 1 / -1; }
+  .poster-grid .card:is(:first-child, :last-child:nth-child(even)) .front { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; }
+  .poster-grid .card:is(:first-child, :last-child:nth-child(even)) h3 { font-size: clamp(24px, 2.6vw, 40px); line-height: 1.12; letter-spacing: -.03em; }
+  .poster-grid .card:is(:first-child, :last-child:nth-child(even)) .words { padding: clamp(14px, 2vw, 32px); }
 }
+.repo-card:only-child { grid-column: 1 / -1; }
 .repo-card .front { min-height: 300px; background: var(--night); color: var(--paper); }
 .repo-card .words p { color: #bdb8b2; }
 .repo-card h3 { font-size: clamp(24px, 2.4vw, 34px); overflow-wrap: anywhere; }
 .repo-card .buttons a { background: var(--paper); color: var(--night); }
 .repo-card .buttons a:hover { background: #c4b0ff; }
-.repo-card .buttons .soon { color: #bdb8b2; }
 
 /* About */
 .bio { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px 7vw; margin-top: clamp(32px, 5vw, 72px); }
@@ -104,11 +104,6 @@ section { padding: clamp(32px, 5.5vw, 88px) clamp(18px, 5vw, 80px); border-radiu
 .poster img, .stage > img { transition: transform .5s; }
 button.poster:hover img, .stage:hover > img { transform: scale(1.03); }
 .poster img { width: 100%; height: 100%; object-fit: contain; }
-/* An empty poster: title strip, two text columns, a chart */
-.poster.empty { display: grid; grid-template: 16% 1fr 1fr / 1fr 1.5fr 1fr; gap: 4%; padding: 6%; }
-.poster.empty i { border-radius: 6px; background: rgb(17 17 17 / .07); }
-.poster.empty i:first-child { grid-column: 1 / -1; background: rgb(17 17 17 / .82); }
-.poster.empty i:nth-child(3) { --bar: linear-gradient(var(--ice), var(--ice)); grid-row: span 2; background: var(--bar) 14% 100% / 14% 38% no-repeat, var(--bar) 38% 100% / 14% 62% no-repeat, var(--bar) 62% 100% / 14% 50% no-repeat, linear-gradient(var(--signal), var(--signal)) 86% 100% / 14% 84% no-repeat; }
 
 /* A poster shown by its main result */
 .poster.finding { aspect-ratio: auto; min-height: clamp(300px, 36vw, 600px); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: clamp(22px, 3.4vw, 52px); background: var(--night); color: var(--paper); }
@@ -139,7 +134,6 @@ button.poster:hover img, .stage:hover > img { transform: scale(1.03); }
 .award-card .front { padding: 26px; }
 .award-card .prize { font-weight: 700; font-size: clamp(40px, 5.2vw, 84px); line-height: .98; letter-spacing: -.045em; text-wrap: balance; }
 .award-card .words { justify-content: flex-end; padding: clamp(36px, 5vw, 80px) 0 0; }
-.award-card .buttons { display: none; }
 .award-card h3 { font-size: clamp(20px, 1.8vw, 26px); }
 .resume a { display: inline-block; margin-top: 8px; padding: 11px 20px; border-radius: 12px; background: var(--night); color: var(--paper); font-weight: 600; text-decoration: none; }
 .resume a:hover { background: var(--signal); }
@@ -147,7 +141,6 @@ button.poster:hover img, .stage:hover > img { transform: scale(1.03); }
 /* Art button */
 .art-door { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
 .art-door button { min-width: min(100%, 280px); padding: 26px 48px; border: 2px solid var(--night); border-radius: var(--round); background: var(--night); color: var(--paper); font-weight: 700; font-size: clamp(30px, 3.8vw, 50px); line-height: 1; letter-spacing: -.03em; }
-.art-door button:disabled { border: 2px dashed var(--soft); background: transparent; color: var(--soft); opacity: .7; cursor: not-allowed; }
 .art-grid { columns: 3 260px; column-gap: 24px; }
 .art-grid button { display: block; width: 100%; margin: 0 0 24px; padding: 0; border: 0; background: none; break-inside: avoid; }
 .art-grid img { width: 100%; }
@@ -156,9 +149,8 @@ button.poster:hover img, .stage:hover > img { transform: scale(1.03); }
 .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px 6vw; }
 .contact h2 + p { margin-top: 20px; max-width: 22em; color: var(--soft); font-size: clamp(17px, 1.4vw, 20px); }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-.links a, .links .soon { display: inline-block; padding: 11px 18px; border: 1px solid var(--line); border-radius: 12px; font-weight: 600; text-decoration: none; }
+.links a { display: inline-block; padding: 11px 18px; border: 1px solid var(--line); border-radius: 12px; font-weight: 600; text-decoration: none; }
 .links a:hover { background: var(--night); color: var(--paper); }
-.links .soon { border-style: dashed; color: var(--soft); font-weight: 400; }
 form { display: grid; gap: 8px; justify-items: start; padding: clamp(20px, 2.8vw, 40px); border-radius: var(--round); background: var(--night); color: var(--paper); }
 form :focus-visible { outline-color: #c4b0ff; }
 form label { font-weight: 600; }

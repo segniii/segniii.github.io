@@ -2,7 +2,8 @@
   THIS IS THE FILE TO EDIT.
 
   Everything you add to the site goes here. Fill in the text between the
-  quotes, save, and the placeholder turns into the real thing. To add another
+  quotes and save. Anything left blank stays off the site: a poster or
+  map needs a title, a repo needs a link, an award needs a prize. To add another
   item, copy a whole { ... }, block. To remove one, delete its block.
 
   KEEP PRIVATE WORK OUT. This repository is public, so anyone can open every
@@ -24,9 +25,8 @@ window.SITE = {
     { name: 'Urban research', how: ['Streets', 'Land', 'People'] },
   ],
 
-  /* Every project is its own card, and each card has a place for its GitHub repo.
-     repo: 'https://github.com/segniii/my-project'   or  repo: false  to show no repo,
-     for a project whose code should stay private. */
+  /* Every project is its own card. To add its GitHub repo:
+     repo: 'https://github.com/segniii/my-project'   (leave it blank for no repo) */
 
   /* Put the picture (and a PDF, if you like) in the posters folder.
      image: 'posters/my-poster.jpg'   pdf: 'posters/my-poster.pdf'
@@ -67,7 +67,7 @@ window.SITE = {
      'https://www.linkedin.com/in/your-name' */
   linkedin: '',
 
-  /* Change false to true to switch on the Art button and the gallery. */
+  /* Change false to true to show the Art button and the gallery. */
   artOpen: false,
 
   art: [
