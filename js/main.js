@@ -1,6 +1,6 @@
 // Builds the sections from content.js. An item with nothing filled in is shown as a placeholder.
 {
-  const { posters, maps, repos, linkedin, art, artOpen } = window.SITE;
+  const { about, skills, posters, maps, repos, linkedin, art, artOpen } = window.SITE;
   const $ = id => document.getElementById(id);
 
   // Text always goes in as text, never as HTML.
@@ -24,11 +24,25 @@
     return b;
   }
 
+  // ── About ──
+  $('about-lead').textContent = about.lead;
+  $('about-text').append(...about.text.map(t => el('p', { textContent: t })));
+  $('skill-list').append(...skills.map(s => el('li', {},
+    el('h3', { textContent: s.name }),
+    el('ul', {}, ...s.how.map(h => el('li', { textContent: h }))))));
+
   // ── Posters ──
+  function result({ text, bars }) {
+    return el('div', { className: 'poster finding' }, el('p', { textContent: text }),
+      el('dl', {}, ...bars.flatMap(([label, value], i) => {
+        const bar = el('i'); bar.style.width = value + '%';
+        return [el('dt', { textContent: label }), el('dd', { className: i === bars.length - 1 ? 'main' : '' }, bar, el('b', { textContent: value + '%' }))];
+      })));
+  }
   $('poster-list').append(...posters.map(p => {
     const pdf = p.pdf && el('a', { href: p.pdf, textContent: 'Open the PDF', ...newTab });
     if (!p.image) {
-      const blank = el('div', { className: 'poster empty' }, ...Array.from({ length: 6 }, () => el('i')));
+      const blank = p.finding ? result(p.finding) : el('div', { className: 'poster empty' }, ...Array.from({ length: 6 }, () => el('i')));
       return el('article', {}, blank, words(p.title || 'Poster title', p.about || 'This poster is on its way.', pdf));
     }
     return el('article', {}, picture('poster', p.image, p.title || 'Poster'), words(p.title, p.about, pdf));

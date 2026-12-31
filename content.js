@@ -11,8 +11,23 @@
 */
 window.SITE = {
 
+  about: {
+    lead: 'I study how cities work, and who they work for.',
+    text: ['I use maps, data and statistics to understand real-world issues and help fix them.'],
+  },
+
+  /* What you do, each with a few words on how. */
+  skills: [
+    { name: 'GIS and mapping', how: ['Spatial analysis', 'Interactive maps', 'Satellite imagery'] },
+    { name: 'Statistics', how: ['Regression', 'Testing', 'Estimation'] },
+    { name: 'Data visualization', how: ['Posters', 'Charts', 'Maps'] },
+    { name: 'Urban research', how: ['Streets', 'Land', 'People'] },
+  ],
+
   /* Put the picture (and a PDF, if you like) in the posters folder.
-     image: 'posters/my-poster.jpg'   pdf: 'posters/my-poster.pdf' */
+     image: 'posters/my-poster.jpg'   pdf: 'posters/my-poster.pdf'
+     No picture yet? Show the main result as bars instead:
+     finding: { text: 'What you found', bars: [['Label', 10], ['Label', 48]] }   (percentages) */
   posters: [
     { title: '', about: '', image: '', pdf: '' },
     { title: '', about: '', image: '', pdf: '' },

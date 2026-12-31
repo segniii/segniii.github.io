@@ -7,7 +7,8 @@ A plain HTML site hosted on GitHub Pages. Every change to `main` goes live.
 
 ## Adding your work
 
-Edit **`content.js`**. It holds the posters, maps, repos and art, with
+Edit **`content.js`**. It holds the about text, skills, posters, maps, repos,
+LinkedIn address and art, with
 instructions beside each. A placeholder turns into the real thing once you fill
 it in. To switch on the Art button, change `artOpen: false` to `artOpen: true`.
 
