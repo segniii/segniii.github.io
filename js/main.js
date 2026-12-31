@@ -80,7 +80,7 @@
 
   // ── Repos ──
   $('repo-list').append(...repos.map(r => card('Repo', null, r.name || 'Repo name', r.about || (r.link ? '' : 'What it does, in one line.'),
-    [r.link ? link(r.link, 'View on GitHub') : el('span', { className: 'soon', textContent: 'Coming soon' })])));
+    [r.app && link(r.app, 'Open the app'), r.link ? link(r.link, 'View on GitHub') : el('span', { className: 'soon', textContent: 'Coming soon' })])));
 
   // ── Art ── (switched on with artOpen in content.js)
   if (artOpen) {

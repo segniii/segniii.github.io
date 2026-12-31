@@ -46,10 +46,10 @@ window.SITE = {
     { title: '', about: '', map: '', image: '', repo: '' },
   ],
 
-  /* link: the full address, such as 'https://github.com/segniii/my-project' */
+  /* link: the full address, such as 'https://github.com/segniii/my-project'
+     app: optional, the address where people can use it */
   repos: [
-    { name: '', about: '', link: '' },
-    { name: '', about: '', link: '' },
+    { name: 'Buna Code', about: 'A free, open-source app for learning to code, made for Ethiopian learners. Short lessons in Python, R, SQL and more run in the browser, in English and Amharic.', link: 'https://github.com/segniii/buna-code', app: 'https://ebascanvas.com/buna-code/' },
     { name: '', about: '', link: '' },
   ],
 
